@@ -9,31 +9,19 @@ var AGEND_AYAR = {
     { ad: 'PttAVM', url: 'https://www.pttavm.com/magaza/ucuzunabak' }
   ]
 };
-/* AGEND test katmani v14 (9 Aralik 2026), ucuzunabak.com mobil v2.
-   v14: QA turu v13 sonrasi. Filtre alt sayfasi kapanir, sonucsuz arama ve vitrin genislikleri, gercek kartli Firsat, urun sayfasinda 'Bununla birlikte iyi gider', ETBIS cipi (yalniz sitede gercek veri varsa), Pazaryerleri karti (AGEND_AYAR doluysa), Tahmini teslim ve Teknik ozellikler (yalniz Ticimax verisi varsa).
-   v12: anasayfa SEO metnindeki satir ici baglantilar dugme gibi gorunuyordu, normal metin baglantisi yapildi.
-   v11: QA turu 8 Y6, urun ve marka kaydiricisi kullanici kaydirmasiyla savasmaz. Geometri Owl secenekleri ve CSS dolgusuyla, geri sarma yok.
-   v10: QA turu 7, anasayfa urun kaydiricisi, SifremiUnuttum yerlesimi, marka kutulari, guven karti etiketi, Hakkimizda ic kenar.
-   v9: QA turu 6 B1-B9, 16 px grid hizalari, uyelik dugme rengi, SifremiUnuttum CSS yedegi.
-   v8: QA turu 5 kapsam disi maddeleri 10, 11, 18, 19 ve 20. Uyelik sayfalari, sepet ve odeme gorunumu, 404, arama oneri katmani (Figma 12), anasayfa Figma 04 farklari.
-   v7: QA turu 4 N2-N4, cekmece kaldir alani ve 16 px grid, Bize ulasin tel dokunma alani.
-   v6: QA turu 3 N1, header mini sepet cekmecesi kapali kalsin, yalnizca sepet ikonuna dokununca acilsin.
-   v5: QA turu 2 duzeltmeleri: sepet sayac rozeti, WhatsApp ile sor numarasi, mini sepet gorunumu, Sepetim rozeti, Markalarimiz kaydiricisi, iade metin boyutu, yuzer WhatsApp adresi, breadcrumb ve AGEND TEST yazisi, Bize ulasin tel baglantilari.
-   v4: QA turu 1 duzeltmeleri: sepete ekle cubugu (jQuery tetikleme), ayni kokenli linkler, filtre ve sirala panelleri, liste hizasi, sonucsuz arama, icerik sayfalari, kontrast, dokunma alanlari.
-   v3: cerez alti sayfa ve WhatsApp, vitrin cipi araligi, marka kareleri, filtre cubugu, kargo ve iade akordeonu.
-   v2: logo 11 (gomulu SVG), urun galerisi kucuk resimleri, benzer urunler, yeni footer, vitrinde LEGO sekmesi gizli.
-   Calisma: yalnizca ?agendtest=1 (cerez yazar, 7 gun) ya da agendtest=1 cerezi varken.
-   ?agendtest=0 cerezi siler. Cerez yoksa hicbir sey yapmaz, CSS de eklenmez. */
+/* AGEND mobil katman, canli surum v16 (14 Aralik 2026), ucuzunabak.com mobil v2.
+   v16: katman tum mobil ziyaretcilere acik. Cerez ve parametre kapisi kaldirildi. Gorunur test rozeti kaldirildi. Kapatma: yalnizca o sayfa gorunumunde ?agendtest=0.
+   v15: anasayfa Kategoriler daireleri yalniz ikon, Firsat Urunler izgarasi Mutfak kategorisindeki indirimli stoktaki urunler (/mutfak?indirimli=1), QA v14 listesi (Z1-Z8, Y11, K6, O6, O8, O10, D2), urun gorselleri object-fit contain.
+   v14: QA turu v13 sonrasi. Filtre alt sayfasi kapanir, sonucsuz arama ve vitrin genislikleri, gercek kartli Firsat, urun sayfasinda 'Bununla birlikte iyi gider', ETBIS cipi (yalniz sitede gercek veri varsa), Pazaryerleri karti (AGEND_AYAR doluysa), Tahmini teslim ve Teknik ozellikler (yalniz veri varsa).
+   v13 ve oncesi: onceki turlarda yapilan duzeltmeler.
+   Calisma: genislik 900 px ve altinda, her ziyaretciye. ?agendtest=0 o sayfa gorunumunde katmani calistirmaz. Cerez yazilmaz, gerekmez. */
 (function () {
   'use strict';
-  var COOKIE = 'agendtest';
   try {
     var m = /[?&]agendtest=([01])(?:&|$)/.exec(location.search);
-    var sec = location.protocol === 'https:' ? '; Secure' : '';
-    if (m && m[1] === '1') document.cookie = COOKIE + '=1; path=/; max-age=604800; SameSite=Lax' + sec;
-    if (m && m[1] === '0') { document.cookie = COOKIE + '=; path=/; max-age=0; SameSite=Lax' + sec; return; }
-    if (!/(?:^|;\s*)agendtest=1(?:;|$)/.test(document.cookie)) return;
-  } catch (e) { return; }
+    if (m && m[1] === '0') return;
+    document.cookie = 'agendtest=; path=/; max-age=0; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  } catch (e) {}
   /* yalnizca mobil genislik: masaustu sablonu farkli, bu katman ona gore yazilmadi */
   if (window.matchMedia && !window.matchMedia('(max-width: 900px)').matches) return;
 
@@ -330,6 +318,7 @@ var AGEND_AYAR = {
     ul.parentNode.insertBefore(nav, ul);
   }
   function flag() {
+    return; /* v16: gorunur test rozeti kaldirildi */
     if ($('#ua-flag')) return;
     var b = el('div', '', 'AGEND TEST'); b.id = 'ua-flag'; b.title = 'Test görünümünden çık';
     b.addEventListener('click', function () { location.href = location.pathname + '?agendtest=0'; });
@@ -486,7 +475,7 @@ var AGEND_AYAR = {
     });
     var sh = el('button', ''); sh.id = 'ua-hshare'; sh.type = 'button'; sh.setAttribute('aria-label', 'Paylaş');
     sh.addEventListener('click', function () {
-      var u = location.href.replace(/[?&]agendtest=1/, ''), t = txt($('.ProductName h1'));
+      var u = location.href.replace(/([?&])agendtest=1(&|$)/, function (_, a, b) { return b ? a : ''; }), t = txt($('.ProductName h1'));
       if (navigator.share) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
       var w = $('.product_social_icon_wrapper'); if (w) w.classList.toggle('ua-show');
     });
