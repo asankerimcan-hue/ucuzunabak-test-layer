@@ -9,7 +9,8 @@ var AGEND_AYAR = {
     { ad: 'PttAVM', url: 'https://www.pttavm.com/magaza/ucuzunabak' }
   ]
 };
-/* AGEND mobil katman, canli surum v19 (14 Aralik 2026), ucuzunabak.com mobil v2.
+/* AGEND mobil katman, canli surum v20 (14 Aralik 2026), ucuzunabak.com mobil v2.
+   v20: Slider mobilde bos kaliyordu. Owl, bolum display:none iken kuruldugu icin slayt genisligi 0 kaldi ve lazy gorseller yuklenmedi. Bolum gorunur olunca owl yenilenir, mobil slaytlarin data-src degeri src'ye aktarilir, genislik 0 kalirsa yeniden denenir.
    v19: Logo 11 her yerde (header, menu, footer, sepet, favicon ve apple-touch-icon, eski panel logosu hic gorunmez). Ana sayfa slider'i mobilde geri geldi: yalniz dosya adinda veya alt metninde '-mobil-' gecen slaytlar gorunur (4:3, 16 px kenar, 16 px koseler, noktalar altta). Mobil slayt yoksa slider gizli kalir.
    v18: Kart rozetleri (indirim yuzdesi, Sepette %10 indirim, Yeni, Firsat) en fazla 2 tane, gorselin sol ustunde tek satirda yan yana, ayni boyut ve hizada. Sofra rozeti bu satira alindi.
    v17: Sofra listesinde sitenin ekledigi 'SEPETTE %10 INDIRIM' kutusu (.sofra-kampanya-alt, .ItemOrj icinde .productItem kardesi) flex satirinda ayri hucre oluyordu. Kutu kartin gorselinin icine tasinir ve kucuk kirmizi rozet olur.
@@ -500,6 +501,23 @@ var AGEND_AYAR = {
       } else drop.forEach(function (a) { var it = a.closest('.owl-item'); (it || a).style.display = 'none'; if (!it && a.parentNode) a.parentNode.removeChild(a); });
     }
     sec.classList.add('ua-sl-ok');
+    slFix20(sec, box, jq);
+  }
+  /* v20: owl bolum gizliyken (genislik 0) kurulduysa yenile, mobil slaytlarin gorsellerini kendimiz yukle */
+  var slLast = 0;
+  function slFix20(sec, box, jq) {
+    $$('.owl-item:not(.cloned) img', box).forEach(function (im) {
+      var u = im.getAttribute('data-src');
+      if (u && !im.getAttribute('src')) { im.setAttribute('src', u); im.style.opacity = '1'; }
+    });
+    if (!jq || !box.classList.contains('owl-loaded')) return;
+    var it = $('.owl-item:not(.cloned)', box), w = it ? it.getBoundingClientRect().width : 0;
+    if (w < 50 && Date.now() - slLast > 400) {
+      slLast = Date.now();
+      try { jq(box).trigger('refresh.owl.carousel'); } catch (e) {}
+      try { jq(box).trigger('to.owl.carousel', [0, 0, true]); } catch (e) {}
+      setTimeout(function () { slider19(); }, 450);
+    }
   }
   function catLink() {
     var a = $$('.ua-bc a').filter(function (x) { return x.getAttribute('href') !== '/'; });
