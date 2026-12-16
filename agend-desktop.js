@@ -1,4 +1,5 @@
 /* AGEND masaustu katmani, ucuzunabak.com (Ticimax tema 10003). Figma v2 web ekranlari (WI963kj0LlJSrE3kP62IUX, bolum 68:4476).
+   v6 (16 Aralik 2026): Slider gorselleri. Tema betigi katmanin yuksek cozunurluk adresini geri yaziyordu. Slider icindeki img src ve data-src yazmalari yakalanir, gorunen genislik x dpr (en cok 2500) korunur.
    v5 (16 Aralik 2026): Genislik paketi. Calisma esigi 768 px (mobil katman 767 px ve altinda, iki kosul tam tumleyen). Pencere 768 px altina daraltilirsa eski header'a donulmez: sayfa beyaz bir ortu altinda yeni genislige gore yeniden yuklenir ve mobil katman acilir. Temanin MENU dugmesi kaldirildi, genis ekranda yalniz 'Tum kategoriler', 1024 px altinda tek menu dugmesi. Footer odeme logolari en boy oranini korur. Urun izgaralari 5, 4, 3 sutun (mobilde 2). Slider gorselleri ekran yogunluguna gore (en cok 2500 px) istenir. Iade sayfasi 760 px okunur sutun. Filtreli bos sonuc icin yeni bos durum. Poppins indirilmez.
    v4 (15 Aralik 2026): Font: her metin Plus Jakarta Sans. Genel font kurali !important ve tum ogeleri kapsar (ikon fontlari i, .fa, [class*=fa-] disarida), satir ici stilleri ve #divOnyazi Poppins kuralini ezer. PJS 400 agirligi yuklenir. Sepet, odeme, uyelik ve hesap sayfalarinda (EXCL) yalniz font yuklemesi ve font kurali calisir, sayfanin geri kalanina dokunulmaz. Favicon: yeni net set (svg, 32 ve 16 png, apple-touch-icon 180).
    v3 (15 Aralik 2026): Ana sayfadaki 'Wonderskin ilk kez Turkiye'de' basligi (boshtml_13) ve once/sonra karsilastirma blogu (beforeafterblok_14) gizlendi.
@@ -561,19 +562,62 @@
 
   /* ---------- v5: slider gorselleri ekran yogunluguna gore ---------- */
   /* Ticimax gorsel adresi /cdn-cgi/image/width=N,.../ biciminde. Gorunen genislik x devicePixelRatio (100'e yuvarli, en cok 2500) istenir. Kaynak dosya daha kucukse CDN kaynak boyutunu verir, buyutme yapmaz. */
+  function hiresWant() {
+    var sec = $('#sliderblok_0'); if (!sec) return 0;
+    var dpr = window.devicePixelRatio || 1;
+    var im = $('.owl-item:not(.cloned) img', sec) || $('img', sec); var w = 0;
+    if (im) w = im.getBoundingClientRect().width;
+    var oc = $('.owl-carousel', sec) || $('.ticiContainer', sec); var ow = oc ? oc.getBoundingClientRect().width : 0;
+    /* katman stilleri uygulanmadan once gorsel 1240 px genis olabilir, kapsayici genisligi ust sinirdir */
+    if (w && ow) w = Math.min(w, ow);
+    if (!w) w = ow;
+    if (!w) w = Math.min(sec.getBoundingClientRect().width || window.innerWidth, 1250);
+    return Math.min(2500, Math.ceil(w * dpr / 100) * 100);
+  }
+  function hiresUrl(u) {
+    if (!u || u.indexOf('/cdn-cgi/image/') < 0 || u.indexOf('/uploads/sayfatasarim/') < 0) return u;
+    var want = hiresWant(); if (!want) return u;
+    var m = /\/cdn-cgi\/image\/([^/]*)\//.exec(u); if (!m) return u;
+    var cur = /(?:^|,)width=(\d+)/.exec(m[1]); var cw = cur ? parseInt(cur[1], 10) : 0;
+    if (cw >= want) return u;
+    var opts = cur ? m[1].replace(/(^|,)width=\d+/, '$1width=' + want) : 'width=' + want + ',' + m[1];
+    return u.replace(m[0], '/cdn-cgi/image/' + opts + '/');
+  }
+  /* v6: tema betigi (jQuery attr) slider gorselinin src ve data-src degerini gorunen genislige gore yeniden yazar (width=1200) ve katmanin degerini geri alir.
+     Bu yuzden slider icindeki img ogelerinde src ve data-src yazmalari yakalanir, yazilan adres istenen genislige cikarilir. */
+  var hiresHooked = false;
+  function hiresHook() {
+    if (hiresHooked) return; hiresHooked = true;
+    var SA = Element.prototype.setAttribute;
+    function inSlider(e) { try { return e.tagName === 'IMG' && !!e.closest('#sliderblok_0'); } catch (x) { return false; } }
+    Element.prototype.setAttribute = function (n, v) {
+      if ((n === 'src' || n === 'data-src') && inSlider(this)) { try { v = hiresUrl(String(v)); } catch (x) {} }
+      return SA.call(this, n, v);
+    };
+    try {
+      var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+      if (d && d.set && d.get) Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: d.enumerable, get: function () { return d.get.call(this); }, set: function (v) { if (inSlider(this)) { try { v = hiresUrl(String(v)); } catch (x) {} } d.set.call(this, v); } });
+    } catch (x) {}
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function (ms) {
+        ms.forEach(function (m) {
+          var e = m.target; if (!inSlider(e)) return;
+          var u = e.getAttribute(m.attributeName); var n = hiresUrl(u);
+          if (n !== u) SA.call(e, m.attributeName, n);
+        });
+      });
+      var start = function () { var sec = $('#sliderblok_0'); if (sec) { mo.observe(sec, { attributes: true, subtree: true, attributeFilter: ['src', 'data-src'] }); return true; } return false; };
+      if (!start()) D.addEventListener('DOMContentLoaded', start);
+    }
+  }
   function hiresSlides() {
     var sec = $('#sliderblok_0'); if (!sec) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var wrapW = sec.getBoundingClientRect().width || window.innerWidth;
-    var want = Math.min(2500, Math.ceil(Math.min(wrapW, 1250) * dpr / 100) * 100);
+    hiresHook();
+    var SA = Element.prototype.setAttribute;
     $$('img', sec).forEach(function (im) {
       ['src', 'data-src'].forEach(function (a) {
-        var u = im.getAttribute(a); if (!u || u.indexOf('/cdn-cgi/image/') < 0) return;
-        var m = /\/cdn-cgi\/image\/([^/]*)\//.exec(u); if (!m) return;
-        var cur = /(?:^|,)width=(\d+)/.exec(m[1]); var cw = cur ? parseInt(cur[1], 10) : 0;
-        if (cw >= want) return;
-        var opts = cur ? m[1].replace(/(^|,)width=\d+/, '$1width=' + want) : 'width=' + want + ',' + m[1];
-        im.setAttribute(a, u.replace(m[0], '/cdn-cgi/image/' + opts + '/'));
+        var u = im.getAttribute(a); if (!u) return;
+        var n = hiresUrl(u); if (n !== u) SA.call(im, a, n);
       });
     });
   }

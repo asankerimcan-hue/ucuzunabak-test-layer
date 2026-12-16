@@ -9,7 +9,8 @@ var AGEND_AYAR = {
     { ad: 'PttAVM', url: 'https://www.pttavm.com/magaza/ucuzunabak' }
   ]
 };
-/* AGEND mobil katman, surum v28 (16 Aralik 2026), ucuzunabak.com mobil v2.
+/* AGEND mobil katman, surum v29 (16 Aralik 2026), ucuzunabak.com mobil v2.
+   v29: QA V4 footer Magazalarimiz satiri. Canli sitede magaza adresi ya da magaza listesi verisi yok (Magazalarimiz.aspx bos, magaza modulu kapali, bize-ulasin sayfasinda yalniz ofis ve depo adresi var). Adres uydurulmadigi icin satir eklenmedi, davranis v28 ile ayni.
    v28: Genislik paketi. Katman yalniz 767 px ve altinda calisir (masaustu katmani 768 px ve ustunde, iki kosul birbirinin tam tersi, arada bosluk yok). Pencere 768 px ve ustune genisletilirse sayfa beyaz bir ortu altinda yeni genislige gore yeniden yuklenir, eski header ve gerilmis mobil yerlesim hic gorunmez. Tema Poppins yazi tipini indirmez (loadStyle sarmalanir). Filtreli kategori sonuc vermezse yeni bos durum: hangi filtreler secili, tek tek kaldirma ve Filtreleri temizle.
    v27: Font: Kerim karari, her metin Plus Jakarta Sans. Alt oge kurali tum ogeleri kapsar ve !important (ikon fontlari i, .fa, [class*=fa-] disarida), ikinci font (F-font) yuklenmez, tum rozet ve etiketler PJS (--ua-fre artik PJS, rozetler, Tukendi, eski fiyat, 404), PJS 400 agirligi eklendi. Favicon: yeni net set (svg, 32 ve 16 png, apple-touch-icon 180). Filtre: yazilan en az ve en cok degerleri panel kapanip acilinca kutuda kalir (uygulanmaz).
    v26: Filtre paneli QA m03b duzeltmeleri: Ucuzunabak markasi tek satir ve tek cip (iki marka id'si birlikte, ?marka=84,16), fiyat kutulari yalniz Enter ve 'N urunu goster' ile uygulanir (iki kutunun degeri korunur), fiyat ciplerinin esikleri listedeki gercek fiyatlardan secilir ve 0 urun getiren cip gizlenir, panel acilinca history kaydi eklenir (geri tusu yalniz paneli kapatir, X ve uygula fazladan kayit birakmaz).

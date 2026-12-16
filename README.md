@@ -46,3 +46,7 @@ if(window.matchMedia&&window.matchMedia('(min-width: 768px)').matches){var d=doc
 ```
   Yedek: agend-test.v27.js, .v27.src.js, .v27.css ve desktop/agend-desktop.v4.js, .v4.src.js, .v4.css.
   Test: v28_test.py (Chromium, canli HTML yalniz tarayicida yeni yukleyiciyle). 320-1920 arasi 50 px adim, ana sayfa, /mutfak, urun ve iade: dogru katman, eski header yok, tek menu dugmesi, sutun sayisi, tek buyuk kart yok, footer logo orani, yatay tasma, font, Poppins istegi, iade sutunu, Wonderskin. Ayrica esik genislikleri (767, 768, 1023, 1024, 1099, 1100, 1439, 1440), surukleyerek daraltma ve genisletme, bos filtre durumu ve filtre dugmeleri. Regresyon: v27_test.py ve v27_test.py kept.
+- v29 ve Masaustu v6 (16 Aralik 2026):
+  (1) QA V4 footer Mağazalarımız: canli sitede magaza adresi ya da magaza listesi yok (/Magazalarimiz.aspx bos liste doner, /Magazalarimiz 404, /bize-ulasin yalniz ofis ve depo adresi). Adres uydurulmadi, satir eklenmedi. Gercek magaza adresleri ve saatleri gelince eklenecek.
+  (2) Slider yogunluk: tema betigi katmanin yuksek cozunurluk adresini geri yaziyordu, masaustu v6 slider img src ve data-src yazmalarini yakalar, gorunen genislik x dpr (en cok 2500) korunur. Bugunku 1250 kaynakta gelen gorsel 1250'yi asmaz, panelde 2500 x 1000 dosyalar olunca dpr 2 ve 3'te tam cozunurluk gelir.
+  Test: v29_test.py (95/95), v28 tarama (223/223), boyutlandirma (9/9), bos durum (8/8).
