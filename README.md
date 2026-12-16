@@ -57,3 +57,16 @@ if(window.matchMedia&&window.matchMedia('(min-width: 768px)').matches){var d=doc
   (2) Slider fazla indirme atlandi. Masaustunde ilk slaytin orijinal dosyasi HTML head icindeki preload etiketinden gelir, katman body sonunda calistigi icin bu istegi durduramaz. Mobilde gizli masaustu slaytlarinin indirilmesi katman kapaliyken de olur, neden tema. Cozum tema ya da panel tarafinda yapilmali. v6 dpr davranisi degismedi.
   Yedek: agend-test.v29.js, .v29.src.js, .v29.css ve desktop/agend-desktop.v6.js, .v6.src.js, .v6.css.
   Test: v30_test.py (pos konum, 44 px alan, rozet cakismasi ve tap kalp tiklamasi, urun sayfasina gitmeme, temanin favori islemi, 360/390/430/768/1024/1440/1920, 192/192), v29_test.py (95/95), v28 tarama (223/223), boyutlandirma (9/9), bos durum (8/8). Kayitlar v30work/.
+- v31 ve Masaustu v8 (16 Aralik 2026):
+  (V6) Urun sayfasi breadcrumb: son halka urun adi, tiklanamaz metin (aria-current="page"). Mobilde v13'ten beri gizli olan son halka yeniden gosterildi, breadcrumb tek satirda yatay kayar. Masaustunde son halka baglanti yerine metin oldu, uzun ad ellipsis ile kesilir. Ara halkalar temanin kendi breadcrumb'i. Urun karti ad kutusunun tamami tiklanabilir (masaustunde baglanti kutuyu doldurur, iki katmanda ad kutusunun bos kismina tiklama urun baglantisina aktarilir), kalp davranisi degismedi.
+  (V7) Mobil benzer urun kartlarina Sepete ekle butonu geldi (kategori kartindaki yapi kurulur, temanin productListAddToCartV2 islemi), bolum altindaki 110 px bosluk 16 px oldu.
+  (V8) Mobil SEO karti alt boslugu 16 px. Footer alt boslugu ve Ticimax satiri alti bosluk azaltildi, alt menu payi korundu.
+  (V9) Mobil kategori hizli cipleri: Ucretsiz kargo ve Indirimli (Ticimax indirimli filtresi). Ayni gun kargo icin gercek filtre yok, eklenmedi. Stokta olanlar cipi kaldirildi.
+  (V10) /termoslar kontrol edildi, bos durum karti ve oneri kartlari zaten duzgun, degisiklik yok.
+  (V11, V16) UyeGiris ve 404 HTML'inde katman yukleyicisi yok, Hesabim girise yonleniyor. Katman dosyasi bu sayfalarda calisamaz, panel tarafinda yukleyici gerekir. Birakildi.
+  (V12) Hakkimizda icerigine alt bosluk eklendi. Yuzen WhatsApp butonu sayfa ortasindayken metnin ustune binebilir, tam dogrulanmadi.
+  (V13) Butce ciplerindeki ikinci cerceve (::before) kaldirildi.
+  (V14) Iletisim sayfasinda yan bosluk 16 px.
+  (V17) Kucuk gri metinler #656972, masaustunde eski fiyat #8A8F9C yerine #656972.
+  Yedek: agend-test.v30.js, .v30.src.js, .v30.css ve desktop/agend-desktop.v7.js, .v7.src.js, .v7.css.
+  Test: v31_test.py (252/252), v31b_test.py (89/91, kalan 2 test olcumu, iletisim ikinci butonun solu). Regresyon plan degisikligiyle durduruldu, v30 tap run1 188/192 (ana sayfa kaydiricisi kendiliginden kaymis, kalp kirpik kartta). Kayitlar v31work/.
