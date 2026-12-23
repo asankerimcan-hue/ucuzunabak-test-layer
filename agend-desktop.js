@@ -478,7 +478,6 @@
     if (page !== 'product') return;
     var rd = $('.RightDetail'); if (!rd) return;
     var pl = $('.PriceList', rd);
-    if (pl && !$('.uaw-tak', pl)) pl.appendChild(el('div', 'uaw-tak uaw-x', ICO.card + '<span>Peşin fiyatına 2 taksit</span>'));
     var add = $('.Addtobasket', rd);
     var inStock = add && add.offsetParent !== null && !$('.UGelinceHaberVer:not([style*="none"])', rd);
     var ml = $('.MiddleList', rd);

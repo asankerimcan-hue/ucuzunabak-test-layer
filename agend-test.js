@@ -498,7 +498,7 @@ var AGEND_AYAR = {
     if (pl) {
       var pname = txt(h1);
       var garanti = /^(WMF|Tefal|Fissler)$/i.test(brand) && !/family\s*line/i.test(pname);
-      var rows = el('div', 'ua-prows', '<div class="ua-prow ua-prow-t">' + ICO.card + '<span>Peşin fiyatına 2 taksit</span><a class="ua-tlink" href="#ua-tak" hidden>Taksitleri gör</a></div>' +
+      var rows = el('div', 'ua-prows', '' +
         '<div class="ua-prow">' + ICO.check + '<span>' + (garanti ? 'Orijinal ürün, faturalı ve garantili' : 'Orijinal ürün, faturalı') + '</span></div>' +
         '<div class="ua-pchips"><span class="ua-pchip">Aynı gün kargo</span><span class="ua-pchip">14 gün kolay iade</span><span class="ua-pchip">1.000 TL üzeri kargo bedava</span></div>');
       var dcard = el('div', 'ua-dcard', '' +
@@ -689,7 +689,7 @@ var AGEND_AYAR = {
     box.appendChild(btn); box.appendChild(panel);
     var host = mt.closest('#divUrunOzellikAlani') || mt;
     host.parentNode.insertBefore(box, host.nextSibling);
-    taksitBox(host.parentNode, box);
+    /* Peşin fiyatına taksit yazısı kaldırıldı. */
     var loaded = false;
     btn.addEventListener('click', function (e) {
       e.preventDefault();
