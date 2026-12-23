@@ -478,6 +478,7 @@
     if (page !== 'product') return;
     var rd = $('.RightDetail'); if (!rd) return;
     var pl = $('.PriceList', rd);
+    if (pl && !$('.uaw-offer', pl)) pl.appendChild(el('div', 'uaw-offer uaw-x', '<div class="uaw-tak uaw-x">' + ICO.box + '<span>1.000 TL ve üzeri kargo ücretsiz!</span></div><div class="uaw-tak uaw-x">' + ICO.card + '<span>Kredi kartına 9 taksit fırsatı</span></div>'));
     var add = $('.Addtobasket', rd);
     var inStock = add && add.offsetParent !== null && !$('.UGelinceHaberVer:not([style*="none"])', rd);
     var ml = $('.MiddleList', rd);

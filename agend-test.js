@@ -499,6 +499,8 @@ var AGEND_AYAR = {
       var pname = txt(h1);
       var garanti = /^(WMF|Tefal|Fissler)$/i.test(brand) && !/family\s*line/i.test(pname);
       var rows = el('div', 'ua-prows', '' +
+        '<div class="ua-prow">' + ICO.box + '<span>1.000 TL ve üzeri kargo ücretsiz!</span></div>' +
+        '<div class="ua-prow ua-prow-t">' + ICO.card + '<span>Kredi kartına 9 taksit fırsatı</span></div>' +
         '<div class="ua-prow">' + ICO.check + '<span>' + (garanti ? 'Orijinal ürün, faturalı ve garantili' : 'Orijinal ürün, faturalı') + '</span></div>' +
         '<div class="ua-pchips"><span class="ua-pchip">Aynı gün kargo</span><span class="ua-pchip">14 gün kolay iade</span><span class="ua-pchip">1.000 TL üzeri kargo bedava</span></div>');
       var dcard = el('div', 'ua-dcard', '' +
